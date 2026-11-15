@@ -1,0 +1,43 @@
+Phone: iPhone 16 Pro Max (iPhone17,2, A18 Pro), iOS 27.2.1
+  date     2026-11-15T06:27:22Z
+  rustc    rustc 1.95.0 (59807616e 2026-04-14)
+  plonky3  0d803737
+  flags    default aarch64 (NEON), release profile, cross-compiled for aarch64-apple-ios, run in the app in ios/
+  core     not pinned (iOS cannot pin threads); one thread at QoS userInteractive, 2 s busy loop before the first benchmark
+  thermal  iOS thermal state nominal in 50 and fair in 20 of 70 one-second samples (iOS reports no clock or temperature); charging
+
+Environment
+  cpu      Apple A18 Pro
+  target   aarch64-ios
+  simd     neon
+  threads  1 (Plonky3 `parallel` off)
+
+Single credential (100 runs after 5 warm-up, mean ± sd)
+  CredReq (user)            1.88 ±   0.05 µs
+  CredGrant (issuer)       20.73 ±   0.37 µs
+  Issuance total           22.61 ±   0.37 µs
+  Revoke (RA)              18.92 ±   0.32 µs
+
+Batch (10 runs per size, mean ± sd)
+         n          issue all (ms)   per cred µs         revoke all (ms)   per cred µs
+      1000         21.76 ±    0.29         21.76         18.12 ±    0.06         18.12
+     10000        216.53 ±    0.22         21.65        181.28 ±    0.25         18.13
+    100000       2269.90 ±   46.59         22.70       1909.29 ±   38.98         19.09
+
+Environment
+  cpu      Apple A18 Pro
+  target   aarch64-ios
+  simd     neon
+  threads  1 (Plonky3 `parallel` off)
+
+STARK
+  FRI      blowup 2^3, 37 queries, arity 2^2, PoW batch 10 / query 16 bits
+  trace    128 rows
+
+Showing (100 runs after 2 warm-up, mean ± sd)
+  relation                 CredShow (ms)       CredVerify (ms)   size (KB)   conj. bits  proven  columns
+  baseline               40.84 ±   12.72        5.95 ±    0.25      115.27          123      71      309
+  age                    40.00 ±   10.94        5.84 ±    0.21      115.91          123      71      312
+  child_or_elder         39.01 ±   12.23        5.84 ±    0.19      116.19          123      71      313
+  consent_age            40.23 ±   11.71        5.85 ±    0.19      116.52          123      71      316
+  membership             39.58 ±   10.66        5.92 ±    0.16      117.20          123      71      319
