@@ -1,0 +1,43 @@
+Phone: Honor 200 (ELI-AN00, Snapdragon 7 Gen 3), Android 16
+  date     2026-11-15T05:47:10Z
+  rustc    rustc 1.95.0 (59807616e 2026-04-14)
+  plonky3  0d803737
+  flags    default aarch64 (NEON), release profile, cross-compiled with Android NDK r29
+  core     pinned to cpu7 (2.63 GHz prime core) with taskset
+  thermal  cpu7 at 2630 MHz in all 145 one-second samples; big-core temperature 34.4 C idle, max 44.8 C
+
+Environment
+  cpu      SM7550
+  target   aarch64-android
+  simd     neon
+  threads  1 (Plonky3 `parallel` off)
+
+Single credential (100 runs after 5 warm-up, mean ± sd)
+  CredReq (user)            4.58 ±   0.09 µs
+  CredGrant (issuer)       50.41 ±   4.27 µs
+  Issuance total           54.99 ±   4.27 µs
+  Revoke (RA)              45.79 ±   4.95 µs
+
+Batch (10 runs per size, mean ± sd)
+         n          issue all (ms)   per cred µs         revoke all (ms)   per cred µs
+      1000         49.73 ±    0.69         49.73         41.36 ±    0.22         41.36
+     10000        497.65 ±    1.07         49.76        416.31 ±    2.22         41.63
+    100000       5123.78 ±   20.72         51.24       4320.65 ±   42.30         43.21
+
+Environment
+  cpu      SM7550
+  target   aarch64-android
+  simd     neon
+  threads  1 (Plonky3 `parallel` off)
+
+STARK
+  FRI      blowup 2^3, 37 queries, arity 2^2, PoW batch 10 / query 16 bits
+  trace    128 rows
+
+Showing (100 runs after 2 warm-up, mean ± sd)
+  relation                 CredShow (ms)       CredVerify (ms)   size (KB)   conj. bits  proven  columns
+  baseline              112.12 ±   23.87       14.39 ±    0.22      115.29          123      71      309
+  age                   114.94 ±   24.61       14.43 ±    0.22      115.91          123      71      312
+  child_or_elder        113.28 ±   30.16       14.47 ±    0.20      116.21          123      71      313
+  consent_age           120.57 ±   27.99       14.54 ±    0.24      116.67          123      71      316
+  membership            120.70 ±   29.22       14.57 ±    0.25      117.15          123      71      319
