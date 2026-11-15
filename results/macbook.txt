@@ -1,0 +1,41 @@
+Laptop: MacBook Pro (14-inch, M4, 2024), macOS 15.7.9
+  date     2026-11-15T05:13:30Z
+  rustc    rustc 1.95.0 (59807616e 2026-04-14)
+  plonky3  0d803737
+  flags    -C target-cpu=native (.cargo/config.toml), release profile
+
+Environment
+  cpu      Apple M4
+  target   aarch64-macos
+  simd     neon
+  threads  1 (Plonky3 `parallel` off)
+
+Single credential (100 runs after 5 warm-up, mean ± sd)
+  CredReq (user)            1.77 ±   0.13 µs
+  CredGrant (issuer)       19.50 ±   1.28 µs
+  Issuance total           21.27 ±   1.39 µs
+  Revoke (RA)              17.76 ±   1.05 µs
+
+Batch (10 runs per size, mean ± sd)
+         n          issue all (ms)   per cred µs         revoke all (ms)   per cred µs
+      1000         19.85 ±    0.18         19.85         16.61 ±    0.10         16.61
+     10000        202.09 ±    3.15         20.21        168.08 ±    1.59         16.81
+    100000       2057.44 ±   24.58         20.57       1720.96 ±   13.71         17.21
+
+Environment
+  cpu      Apple M4
+  target   aarch64-macos
+  simd     neon
+  threads  1 (Plonky3 `parallel` off)
+
+STARK
+  FRI      blowup 2^3, 37 queries, arity 2^2, PoW batch 10 / query 16 bits
+  trace    128 rows
+
+Showing (100 runs after 2 warm-up, mean ± sd)
+  relation                 CredShow (ms)       CredVerify (ms)   size (KB)   conj. bits  proven  columns
+  baseline               31.59 ±    6.35        5.20 ±    0.13      115.23          123      71      309
+  age                    34.60 ±    8.79        5.21 ±    0.12      115.80          123      71      312
+  child_or_elder         34.29 ±    8.02        5.23 ±    0.12      116.16          123      71      313
+  consent_age            34.42 ±    8.40        5.25 ±    0.11      116.64          123      71      316
+  membership             34.18 ±    7.99        5.24 ±    0.12      117.18          123      71      319
