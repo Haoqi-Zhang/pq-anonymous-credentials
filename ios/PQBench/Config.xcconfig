@@ -1,0 +1,7 @@
+// Signing. Put your own team ID in Local.xcconfig next to this file (it is not committed):
+//   DEVELOPMENT_TEAM = <team ID>
+// If the bundle identifier below is taken, set PRODUCT_BUNDLE_IDENTIFIER there as well.
+PRODUCT_BUNDLE_IDENTIFIER = org.pqac.bench
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"
