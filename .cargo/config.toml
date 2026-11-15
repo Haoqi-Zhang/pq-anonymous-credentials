@@ -1,0 +1,7 @@
+# Plonky3 picks its SIMD code at compile time, so benchmarks are built for the CPU they run on.
+# Only host targets are listed; cross-compiled phone targets keep the default (NEON on aarch64).
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "target-cpu=native"]
+
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "target-cpu=native"]
