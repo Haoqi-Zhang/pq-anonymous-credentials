@@ -1,5 +1,5 @@
 Desktop: Dell Pro Max Power T2, WSL2
-  date     2026-11-15T01:18:00Z
+  date     2026-11-16T00:51:56Z (issuance and revocation), 2026-11-15T01:18:00Z (showing)
   rustc    rustc 1.95.0 (59807616e 2026-04-14)
   plonky3  0d803737
   flags    -C target-cpu=native (.cargo/config.toml), release profile
@@ -11,16 +11,24 @@ Environment
   threads  1 (Plonky3 `parallel` off)
 
 Single credential (100 runs after 5 warm-up, mean ± sd)
-  CredReq (user)            1.60 ±   0.02 µs
-  CredGrant (issuer)       17.56 ±   1.71 µs
-  Issuance total           19.15 ±   1.71 µs
-  Revoke (RA)              16.17 ±   4.55 µs
+  CredReq (user)            1.45 ±   0.02 µs
+  CredGrant (issuer)       15.80 ±   1.63 µs
+  Issuance total           17.24 ±   1.63 µs
+  Revoke (RA)              14.29 ±   1.16 µs
 
 Batch (10 runs per size, mean ± sd)
          n          issue all (ms)   per cred µs         revoke all (ms)   per cred µs
-      1000         19.50 ±    0.32         19.50         16.28 ±    0.45         16.28
-     10000        196.44 ±    5.39         19.64        163.27 ±    3.97         16.33
-    100000       1960.36 ±   13.04         19.60       1651.17 ±   28.69         16.51
+      1024         18.00 ±    0.45         17.58         15.02 ±    0.41         14.67
+      2048         35.76 ±    0.61         17.46         30.20 ±    0.43         14.75
+      4096         72.35 ±    0.74         17.66         60.12 ±    0.47         14.68
+      8192        144.28 ±    0.95         17.61        120.08 ±    0.46         14.66
+     16384        295.24 ±    2.98         18.02        247.54 ±    1.97         15.11
+     32768        611.92 ±   11.54         18.67        513.27 ±   12.04         15.66
+     65536       1246.96 ±   55.98         19.03       1037.99 ±   50.83         15.84
+    131072       2499.01 ±  100.63         19.07       2081.41 ±   71.30         15.88
+    262144       4913.63 ±  150.25         18.74       4109.47 ±  129.26         15.68
+    524288       9906.47 ±  261.65         18.90       8280.58 ±  258.04         15.79
+   1048576      20017.64 ±  350.63         19.09      17024.17 ±  633.55         16.24
 
 Environment
   cpu      Intel(R) Core(TM) Ultra 7 265

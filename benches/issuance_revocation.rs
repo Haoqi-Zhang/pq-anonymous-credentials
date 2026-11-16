@@ -18,7 +18,20 @@ use rand::{RngExt, SeedableRng};
 
 const SINGLE_RUNS: usize = 100;
 const SINGLE_WARMUP_RUNS: usize = 5;
-const BATCH_SIZES: [usize; 3] = [1_000, 10_000, 100_000];
+/// n = 2^10, 2^11, ..., 2^20.
+const BATCH_SIZES: [usize; 11] = [
+    1 << 10,
+    1 << 11,
+    1 << 12,
+    1 << 13,
+    1 << 14,
+    1 << 15,
+    1 << 16,
+    1 << 17,
+    1 << 18,
+    1 << 19,
+    1 << 20,
+];
 const BATCH_RUNS: usize = 10;
 
 fn main() {
