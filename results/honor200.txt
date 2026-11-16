@@ -1,10 +1,11 @@
 Phone: Honor 200 (ELI-AN00, Snapdragon 7 Gen 3), Android 16
-  date     2026-11-15T05:47:10Z
+  date     2026-11-16T01:09:58Z (issuance and revocation), 2026-11-15T05:47:10Z (showing)
   rustc    rustc 1.95.0 (59807616e 2026-04-14)
   plonky3  0d803737
   flags    default aarch64 (NEON), release profile, cross-compiled with Android NDK r29
   core     pinned to cpu7 (2.63 GHz prime core) with taskset
-  thermal  cpu7 at 2630 MHz in all 145 one-second samples; big-core temperature 34.4 C idle, max 44.8 C
+  thermal  issuance and revocation: cpu7 at 2630 MHz in all 1846 one-second samples; big-core temperature 34.0 C idle, max 44.8 C
+           showing: cpu7 at 2630 MHz in all 145 one-second samples; big-core temperature 34.4 C idle, max 44.8 C
 
 Environment
   cpu      SM7550
@@ -13,16 +14,24 @@ Environment
   threads  1 (Plonky3 `parallel` off)
 
 Single credential (100 runs after 5 warm-up, mean ± sd)
-  CredReq (user)            4.58 ±   0.09 µs
-  CredGrant (issuer)       50.41 ±   4.27 µs
-  Issuance total           54.99 ±   4.27 µs
-  Revoke (RA)              45.79 ±   4.95 µs
+  CredReq (user)            4.33 ±   0.27 µs
+  CredGrant (issuer)       46.86 ±   3.93 µs
+  Issuance total           51.19 ±   4.16 µs
+  Revoke (RA)              43.02 ±   4.80 µs
 
 Batch (10 runs per size, mean ± sd)
          n          issue all (ms)   per cred µs         revoke all (ms)   per cred µs
-      1000         49.73 ±    0.69         49.73         41.36 ±    0.22         41.36
-     10000        497.65 ±    1.07         49.76        416.31 ±    2.22         41.63
-    100000       5123.78 ±   20.72         51.24       4320.65 ±   42.30         43.21
+      1024         50.45 ±    0.15         49.27         42.22 ±    0.18         41.23
+      2048        101.36 ±    0.35         49.49         84.93 ±    0.44         41.47
+      4096        203.30 ±    0.64         49.63        170.09 ±    0.94         41.53
+      8192        408.24 ±    1.84         49.83        341.65 ±    1.63         41.71
+     16384        824.88 ±    3.70         50.35        691.13 ±    4.50         42.18
+     32768       1668.12 ±    4.27         50.91       1406.76 ±    5.00         42.93
+     65536       3393.39 ±   12.89         51.78       2869.53 ±   12.14         43.79
+    131072       6979.12 ±   41.21         53.25       5875.73 ±   73.29         44.83
+    262144      14260.88 ±  108.75         54.40      12145.24 ±   99.64         46.33
+    524288      29015.87 ±  148.45         55.34      24508.79 ±  186.52         46.75
+   1048576      59236.14 ±  206.83         56.49      50107.53 ±  255.15         47.79
 
 Environment
   cpu      SM7550
