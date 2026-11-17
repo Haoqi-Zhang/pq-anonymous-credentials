@@ -24,6 +24,8 @@ final class BenchRunner: ObservableObject {
     private var runDirectory: URL?
     private var meta: [(String, String)] = []
     private var thermalSamples: [ProcessInfo.ThermalState] = []
+    /// Number of thermal samples taken when issuance_revocation returned.
+    private var issuanceSampleCount: Int?
     private var thermalTimer: Timer?
 
     func start() {
@@ -32,6 +34,7 @@ final class BenchRunner: ObservableObject {
         raw = Data()
         output = ""
         summary = ""
+        issuanceSampleCount = nil
         UIApplication.shared.isIdleTimerDisabled = true
         UIDevice.current.isBatteryMonitoringEnabled = true
         countdown(5)
@@ -94,6 +97,7 @@ final class BenchRunner: ObservableObject {
             }
             pq_bench_warm_up(Self.warmUpSeconds)
             pq_bench_issuance_revocation()
+            DispatchQueue.main.async { self?.issuanceDone() }
             pq_bench_showing()
             dup2(restore, STDOUT_FILENO)
             try? pipe.fileHandleForWriting.close()
@@ -101,6 +105,12 @@ final class BenchRunner: ObservableObject {
         thread.qualityOfService = .userInteractive
         thread.stackSize = 64 << 20
         thread.start()
+    }
+
+    /// Marks the end of issuance_revocation, so the thermal samples can be split per benchmark.
+    private func issuanceDone() {
+        issuanceSampleCount = thermalSamples.count
+        meta.append(("issuance end", Self.iso(Date())))
     }
 
     private func received(_ data: Data) {
@@ -124,10 +134,13 @@ final class BenchRunner: ObservableObject {
         savedStdout = -1
         pipe = nil
 
+        let split = min(issuanceSampleCount ?? thermalSamples.count, thermalSamples.count)
         meta += [
             ("end", Self.iso(Date())),
             ("low power at end", Self.lowPower()),
             ("battery at end", Self.battery()),
+            ("thermal issuance", Self.thermalSummary(Array(thermalSamples[..<split]))),
+            ("thermal showing", Self.thermalSummary(Array(thermalSamples[split...]))),
             ("thermal", Self.thermalSummary(thermalSamples)),
         ]
         summary = meta
