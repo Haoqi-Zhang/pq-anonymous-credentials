@@ -1,10 +1,11 @@
 Phone: iPhone 16 Pro Max (iPhone17,2, A18 Pro), iOS 27.2.1
-  date     2026-11-15T06:27:22Z
+  date     2026-11-17T03:25:54Z (issuance and revocation), 2026-11-15T06:27:22Z (showing)
   rustc    rustc 1.95.0 (59807616e 2026-04-14)
   plonky3  0d803737
   flags    default aarch64 (NEON), release profile, cross-compiled for aarch64-apple-ios, run in the app in ios/
   core     not pinned (iOS cannot pin threads); one thread at QoS userInteractive, 2 s busy loop before the first benchmark
-  thermal  iOS thermal state nominal in 50 and fair in 20 of 70 one-second samples (iOS reports no clock or temperature); charging
+  thermal  issuance and revocation: iOS thermal state nominal in 51, fair in 565, serious in 391 of 1007 one-second samples (iOS reports no clock or temperature); charging
+           showing: iOS thermal state nominal in 50 and fair in 20 of 70 one-second samples; charging
 
 Environment
   cpu      Apple A18 Pro
@@ -13,16 +14,24 @@ Environment
   threads  1 (Plonky3 `parallel` off)
 
 Single credential (100 runs after 5 warm-up, mean ± sd)
-  CredReq (user)            1.88 ±   0.05 µs
-  CredGrant (issuer)       20.73 ±   0.37 µs
-  Issuance total           22.61 ±   0.37 µs
-  Revoke (RA)              18.92 ±   0.32 µs
+  CredReq (user)            1.86 ±   0.05 µs
+  CredGrant (issuer)       21.02 ±   1.28 µs
+  Issuance total           22.88 ±   1.28 µs
+  Revoke (RA)              19.09 ±   1.27 µs
 
 Batch (10 runs per size, mean ± sd)
          n          issue all (ms)   per cred µs         revoke all (ms)   per cred µs
-      1000         21.76 ±    0.29         21.76         18.12 ±    0.06         18.12
-     10000        216.53 ±    0.22         21.65        181.28 ±    0.25         18.13
-    100000       2269.90 ±   46.59         22.70       1909.29 ±   38.98         19.09
+      1024         22.21 ±    0.28         21.69         18.52 ±    0.05         18.08
+      2048         44.19 ±    0.06         21.58         37.05 ±    0.04         18.09
+      4096         88.48 ±    0.10         21.60         74.12 ±    0.07         18.10
+      8192        176.95 ±    0.10         21.60        148.38 ±    0.13         18.11
+     16384        359.09 ±    1.96         21.92        301.39 ±    1.96         18.40
+     32768        736.44 ±    6.86         22.47        618.21 ±    5.56         18.87
+     65536       1508.43 ±    8.06         23.02       1267.08 ±    7.25         19.33
+    131072       3163.34 ±  111.60         24.13       2664.82 ±   97.54         20.33
+    262144       6801.91 ±   55.75         25.95       5696.20 ±   50.75         21.73
+    524288      13743.72 ±  345.60         26.21      11575.11 ±  234.93         22.08
+   1048576      27842.80 ±  155.73         26.55      23383.40 ±  140.75         22.30
 
 Environment
   cpu      Apple A18 Pro
