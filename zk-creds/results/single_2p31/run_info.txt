@@ -1,0 +1,2 @@
+RAYON_NUM_THREADS=1
+max OS threads=2

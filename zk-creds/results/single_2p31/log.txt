@@ -1,0 +1,133 @@
+Gnuplot not found, using plotters backend
+Benchmarking Empty show: proving tree
+Benchmarking Empty show: proving tree: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 150.1s, or reduce sample count to 10.
+Benchmarking Empty show: proving tree: Collecting 100 samples in estimated 150.11 s (100 iterations)
+Benchmarking Empty show: proving tree: Analyzing
+Empty show: proving tree
+                        time:   [1.4943 s 1.4986 s 1.5030 s]
+
+Benchmarking Empty show: proving forest
+Benchmarking Empty show: proving forest: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 8.2s, or reduce sample count to 60.
+Benchmarking Empty show: proving forest: Collecting 100 samples in estimated 8.1908 s (100 iterations)
+Benchmarking Empty show: proving forest: Analyzing
+Empty show: proving forest
+                        time:   [81.605 ms 81.836 ms 82.075 ms]
+Found 4 outliers among 100 measurements (4.00%)
+  4 (4.00%) high mild
+
+Benchmarking Empty show: proving monolithic
+Benchmarking Empty show: proving monolithic: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 153.1s, or reduce sample count to 10.
+Benchmarking Empty show: proving monolithic: Collecting 100 samples in estimated 153.13 s (100 iterations)
+Benchmarking Empty show: proving monolithic: Analyzing
+Empty show: proving monolithic
+                        time:   [1.5202 s 1.5245 s 1.5289 s]
+
+Benchmarking Empty show: verifying monolithic
+Benchmarking Empty show: verifying monolithic: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 7.5s, enable flat sampling, or reduce sample count to 50.
+Benchmarking Empty show: verifying monolithic: Collecting 100 samples in estimated 7.4963 s (5050 iterations)
+Benchmarking Empty show: verifying monolithic: Analyzing
+Empty show: verifying monolithic
+                        time:   [1.4957 ms 1.5053 ms 1.5184 ms]
+Found 5 outliers among 100 measurements (5.00%)
+  2 (2.00%) low mild
+  2 (2.00%) high mild
+  1 (1.00%) high severe
+
+Benchmarking Empty show: proving linkage
+Benchmarking Empty show: proving linkage: Warming up for 3.0000 s
+Benchmarking Empty show: proving linkage: Collecting 100 samples in estimated 5.2490 s (1200 iterations)
+Benchmarking Empty show: proving linkage: Analyzing
+Empty show: proving linkage
+                        time:   [4.3624 ms 4.3796 ms 4.3969 ms]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+Benchmarking Empty show: verifying linkage
+Benchmarking Empty show: verifying linkage: Warming up for 3.0000 s
+Benchmarking Empty show: verifying linkage: Collecting 100 samples in estimated 5.3366 s (1400 iterations)
+Benchmarking Empty show: verifying linkage: Analyzing
+Empty show: verifying linkage
+                        time:   [3.8251 ms 3.8581 ms 3.9048 ms]
+Found 7 outliers among 100 measurements (7.00%)
+  1 (1.00%) low mild
+  4 (4.00%) high mild
+  2 (2.00%) high severe
+
+Benchmarking Expiry show: proving tree
+Benchmarking Expiry show: proving tree: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 150.9s, or reduce sample count to 10.
+Benchmarking Expiry show: proving tree: Collecting 100 samples in estimated 150.91 s (100 iterations)
+Benchmarking Expiry show: proving tree: Analyzing
+Expiry show: proving tree
+                        time:   [1.4997 s 1.5121 s 1.5243 s]
+Found 7 outliers among 100 measurements (7.00%)
+  6 (6.00%) low mild
+  1 (1.00%) high mild
+
+Benchmarking Expiry show: proving forest
+Benchmarking Expiry show: proving forest: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 8.0s, or reduce sample count to 60.
+Benchmarking Expiry show: proving forest: Collecting 100 samples in estimated 7.9860 s (100 iterations)
+Benchmarking Expiry show: proving forest: Analyzing
+Expiry show: proving forest
+                        time:   [83.001 ms 83.616 ms 84.255 ms]
+
+Benchmarking Expiry show: proving expiry
+Benchmarking Expiry show: proving expiry: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 18.4s, or reduce sample count to 20.
+Benchmarking Expiry show: proving expiry: Collecting 100 samples in estimated 18.446 s (100 iterations)
+Benchmarking Expiry show: proving expiry: Analyzing
+Expiry show: proving expiry
+                        time:   [179.68 ms 181.47 ms 183.26 ms]
+Found 34 outliers among 100 measurements (34.00%)
+  20 (20.00%) low mild
+  13 (13.00%) high mild
+  1 (1.00%) high severe
+
+Benchmarking Expiry show: proving monolithic
+Benchmarking Expiry show: proving monolithic: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 161.8s, or reduce sample count to 10.
+Benchmarking Expiry show: proving monolithic: Collecting 100 samples in estimated 161.77 s (100 iterations)
+Benchmarking Expiry show: proving monolithic: Analyzing
+Expiry show: proving monolithic
+                        time:   [1.5423 s 1.5548 s 1.5671 s]
+Found 7 outliers among 100 measurements (7.00%)
+  7 (7.00%) low mild
+
+Benchmarking Expiry show: verifying monolithic
+Benchmarking Expiry show: verifying monolithic: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 7.7s, enable flat sampling, or reduce sample count to 50.
+Benchmarking Expiry show: verifying monolithic: Collecting 100 samples in estimated 7.6659 s (5050 iterations)
+Benchmarking Expiry show: verifying monolithic: Analyzing
+Expiry show: verifying monolithic
+                        time:   [1.4840 ms 1.5007 ms 1.5167 ms]
+Found 11 outliers among 100 measurements (11.00%)
+  11 (11.00%) high mild
+
+Benchmarking Expiry show: proving linkage
+Benchmarking Expiry show: proving linkage: Warming up for 3.0000 s
+Benchmarking Expiry show: proving linkage: Collecting 100 samples in estimated 5.0522 s (800 iterations)
+Benchmarking Expiry show: proving linkage: Analyzing
+Expiry show: proving linkage
+                        time:   [6.0042 ms 6.0547 ms 6.1063 ms]
+
+Benchmarking Expiry show: verifying linkage
+Benchmarking Expiry show: verifying linkage: Warming up for 3.0000 s
+Benchmarking Expiry show: verifying linkage: Collecting 100 samples in estimated 5.4424 s (900 iterations)
+Benchmarking Expiry show: verifying linkage: Analyzing
+Expiry show: verifying linkage
+                        time:   [5.6396 ms 5.6511 ms 5.6625 ms]
+
