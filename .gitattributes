@@ -1,0 +1,2 @@
+# Criterion reports of the zk-creds baseline are generated files; keep them out of the language statistics.
+zk-creds/results/** linguist-generated=true
