@@ -1,52 +1,108 @@
-# benchmark_of_manuscript
+# pq-anonymous-credentials
 
-## Plonky3
+A Rust implementation and benchmarks of a post-quantum anonymous credential scheme that supports revocation and arbitrary predicates over hidden attributes, built on Plonky3. This code accompanies the paper "Hash-Based Post-Quantum Anonymous Credentials for Arbitrary Predicates with Efficient Revocation".
 
-Built against Plonky3 commit `0d803737b681774186cd283b1fd2d8e493655c82` (2026-10-26), pinned in
-`Cargo.toml`.
+**This code is a research prototype. It has been reviewed by the authors but has not been independently audited, and it is NOT intended for production use.**
+
+## Overview
+
+- Field: BabyBear, with challenges from its degree-5 extension.
+- Hash: Poseidon2 of width 16 with 8-element digests, for the user key, the leaves, both trees and the STARK itself.
+- Trees: an issuance tree and a revocation tree of depth 30, room for 2^30 credentials.
+- Proof system: Plonky3 uni-stark with hiding FRI. Trace of 128 rows, blowup 2^3, 37 queries, arity 2^2, proof of work of 10 bits (batching) and 16 bits (queries); 123 bits of conjectured and 71 bits of proven security.
+- Attributes: eight field elements modeled on the EUDI person identification data.
+
+Each predicate is one AIR together with the credential constraints:
+
+| Relation | Policy in the paper | Statement about the hidden attributes |
+|---|---|---|
+| `baseline` | $\phi_0$ | none: the credential is valid and not revoked |
+| `age` | $\phi_1$ | `birth_date <= cutoff` |
+| `child_or_elder` | $\phi_2$ | `birth_date >= child_cutoff` or `birth_date <= elder_cutoff` |
+| `consent_age` | $\phi_3$ | the user has reached the digital consent age of her nationality |
+| `membership` | $\phi_4$ | `resident_city` is in a public set, given by a Merkle root |
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `src/params.rs` | every fixed size of the scheme |
+| `src/hash.rs`, `src/merkle.rs`, `src/set_tree.rs` | Poseidon2 hash functions, the issuance and revocation trees, the tree over a public set |
+| `src/scheme/` | setup, issuance, revocation, showing and verification, and the bulletin board |
+| `src/air/`, `src/relations/` | the credential constraints and the five relations |
+| `src/stark.rs` | STARK configuration and security estimate |
+| `src/attributes.rs` | attribute layout and sample users |
+| `tests/` | end-to-end tests through the public API |
+| `benches/` | the two benchmarks |
+| `results/` | full benchmark output of each device |
+| `ios/` | app that runs the benchmarks on an iPhone, see `ios/README.md` |
+| `zk-creds/` | measurements of zk-creds on the desktop, see `zk-creds/README.md` |
+
+## Build and run
+
+Rust 1.95.0. Plonky3 is fetched by Cargo at commit `0d803737b681774186cd283b1fd2d8e493655c82` (2026-10-26), pinned in `Cargo.toml`.
+
+```sh
+cargo test --release                      # 102 tests
+cargo bench --bench showing               # CredShow, CredVerify and the presentation size
+cargo bench --bench issuance_revocation   # issuance and revocation, single and in batches
+```
+
+All benchmarks are single-threaded. Plonky3 picks its SIMD code at compile time, so `.cargo/config.toml` builds host targets with `-C target-cpu=native`; on x86, compile on the machine that runs the benchmark.
+
+### Android
+
+Cross-compile with the Android NDK (r29 was used):
+
+```sh
+rustup target add aarch64-linux-android
+CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=<ndk>/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang \
+    cargo bench --no-run --target aarch64-linux-android
+```
+
+Copy the `showing-*` and `issuance_revocation-*` executables from `target/aarch64-linux-android/release/deps/` to the phone with `adb` and run them there, pinned to one big core with `taskset`.
+
+### iPhone
+
+See `ios/README.md`.
 
 ## Results
 
-Desktop: Dell Pro Max Power T2, Intel Core Ultra 7 265, WSL2. rustc 1.95.0,
-`-C target-cpu=native` (AVX2), release profile, single-threaded. Full output in
-`results/desktop.txt`.
+| Device | CPU | System | Build |
+|---|---|---|---|
+| Desktop: Dell Pro Max Tower T2 | Intel Core Ultra 7 265 | Linux under WSL2 | `target-cpu=native` (AVX2) |
+| Laptop: MacBook Pro (14-inch, 2024) | Apple M4 | macOS 15.7.9 | `target-cpu=native` (NEON) |
+| iPhone 16 Pro Max | Apple A18 Pro | iOS 27.2.1 | default aarch64 (NEON), run in the app in `ios/` |
+| Honor 200 | Snapdragon 7 Gen 3 | Android 16 | default aarch64 (NEON), pinned to the prime core |
+
+The tables give means. Standard deviations, run conditions and the full batch tables are in `results/<device>.txt`.
 
 ### Showing
 
-100 runs after 2 warm-up, mean ± sd. 128 trace rows; FRI blowup 2^3, 37 queries, arity 2^2,
-PoW batch 10 / query 16 bits.
+100 runs after 2 warm-up. Times in ms; sizes in KB, averaged over the four devices.
 
-| Relation | CredShow (ms) | CredVerify (ms) | Size (KB) | Conj. bits | Proven bits | Columns |
-|---|---|---|---|---|---|---|
-| baseline (φ = true) | 28.95 ± 5.40 | 7.19 ± 0.31 | 115.42 | 123 | 71 | 309 |
-| age | 30.92 ± 6.95 | 7.37 ± 1.16 | 116.00 | 123 | 71 | 312 |
-| child_or_elder | 30.94 ± 5.70 | 7.32 ± 0.17 | 116.08 | 123 | 71 | 313 |
-| consent_age | 30.82 ± 6.60 | 7.25 ± 0.15 | 116.73 | 123 | 71 | 316 |
-| membership | 29.70 ± 5.70 | 7.24 ± 0.18 | 117.17 | 123 | 71 | 319 |
+| Relation | Show: Desktop | Laptop | iPhone | Honor 200 | Verify: Desktop | Laptop | iPhone | Honor 200 | Size |
+|---|---|---|---|---|---|---|---|---|---|
+| `baseline` | 28.95 | 31.59 | 40.84 | 112.12 | 7.19 | 5.20 | 5.95 | 14.39 | 115.30 |
+| `age` | 30.92 | 34.60 | 40.00 | 114.94 | 7.37 | 5.21 | 5.84 | 14.43 | 115.91 |
+| `child_or_elder` | 30.94 | 34.29 | 39.01 | 113.28 | 7.32 | 5.23 | 5.84 | 14.47 | 116.16 |
+| `consent_age` | 30.82 | 34.42 | 40.23 | 120.57 | 7.25 | 5.25 | 5.85 | 14.54 | 116.64 |
+| `membership` | 29.70 | 34.18 | 39.58 | 120.70 | 7.24 | 5.24 | 5.92 | 14.57 | 117.18 |
 
 ### Issuance and revocation
 
-Single credential, 100 runs after 5 warm-up, mean ± sd.
+Single credential, 100 runs after 5 warm-up. Times in µs.
 
-| Step | Time (µs) |
-|---|---|
-| CredReq (user) | 1.45 ± 0.02 |
-| CredGrant (issuer) | 15.80 ± 1.63 |
-| Issuance total | 17.24 ± 1.63 |
-| Revoke (RA) | 14.29 ± 1.16 |
-
-Batch, 10 runs per size, mean ± sd.
-
-| n | Issue all (ms) | Per credential (µs) | Revoke all (ms) | Per credential (µs) |
+| Step | Desktop | Laptop | iPhone | Honor 200 |
 |---|---|---|---|---|
-| 2^10 | 18.00 ± 0.45 | 17.58 | 15.02 ± 0.41 | 14.67 |
-| 2^11 | 35.76 ± 0.61 | 17.46 | 30.20 ± 0.43 | 14.75 |
-| 2^12 | 72.35 ± 0.74 | 17.66 | 60.12 ± 0.47 | 14.68 |
-| 2^13 | 144.28 ± 0.95 | 17.61 | 120.08 ± 0.46 | 14.66 |
-| 2^14 | 295.24 ± 2.98 | 18.02 | 247.54 ± 1.97 | 15.11 |
-| 2^15 | 611.92 ± 11.54 | 18.67 | 513.27 ± 12.04 | 15.66 |
-| 2^16 | 1246.96 ± 55.98 | 19.03 | 1037.99 ± 50.83 | 15.84 |
-| 2^17 | 2499.01 ± 100.63 | 19.07 | 2081.41 ± 71.30 | 15.88 |
-| 2^18 | 4913.63 ± 150.25 | 18.74 | 4109.47 ± 129.26 | 15.68 |
-| 2^19 | 9906.47 ± 261.65 | 18.90 | 8280.58 ± 258.04 | 15.79 |
-| 2^20 | 20017.64 ± 350.63 | 19.09 | 17024.17 ± 633.55 | 16.24 |
+| CredReq (user) | 1.45 | 1.89 | 1.86 | 4.33 |
+| CredGrant (issuer) | 15.80 | 21.22 | 21.02 | 46.86 |
+| Issuance total | 17.24 | 23.12 | 22.88 | 51.19 |
+| Revoke (RA) | 14.29 | 18.90 | 19.09 | 43.02 |
+
+Batches of 2^10 to 2^20 credentials, 10 runs per size. Time per credential in µs, lowest and highest over the eleven sizes.
+
+| | Desktop | Laptop | iPhone | Honor 200 |
+|---|---|---|---|---|
+| Issue | 17.46–19.09 | 21.60–22.46 | 21.58–26.55 | 49.27–56.49 |
+| Revoke | 14.66–16.24 | 18.07–19.02 | 18.08–22.30 | 41.23–47.79 |

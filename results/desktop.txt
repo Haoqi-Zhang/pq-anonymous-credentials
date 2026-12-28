@@ -1,4 +1,4 @@
-Desktop: Dell Pro Max Power T2, WSL2
+Desktop: Dell Pro Max Tower T2, WSL2
   date     2026-11-16T00:51:56Z (issuance and revocation), 2026-11-15T01:18:00Z (showing)
   rustc    rustc 1.95.0 (59807616e 2026-04-14)
   plonky3  0d803737
